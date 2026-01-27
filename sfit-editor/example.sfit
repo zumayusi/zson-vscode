@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sfit-data>
+    <configuration>
+        <setting name="timeout" value="30" />
+        <setting name="retries" value="3" />
+        <setting name="debug" value="true" />
+    </configuration>
+    <elements>
+        <element type="button" id="submit-btn" label="Submit" />
+        <element type="input" id="email-input" placeholder="Enter email" />
+        <element type="dropdown" id="country-select">
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="uk">United Kingdom</option>
+        </element>
+    </elements>
+    <actions>
+        <action name="submit" handler="handleSubmit" />
+        <action name="validate" handler="handleValidation" />
+    </actions>
+</sfit-data>

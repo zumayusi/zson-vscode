@@ -1,0 +1,76 @@
+{
+  "fileTypes": ["sfit"],
+  "name": "sfit",
+  "scopeName": "text.sfit",
+  "patterns": [
+    {
+      "include": "#xml"
+    }
+  ],
+  "repository": {
+    "xml": {
+      "patterns": [
+        {
+          "begin": "(<)([a-zA-Z0-9\\-_]+)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.xml" },
+            "2": { "name": "entity.name.tag.xml" }
+          },
+          "end": "(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.end.xml" }
+          },
+          "name": "meta.tag.xml",
+          "patterns": [
+            {
+              "include": "#tag-attributes"
+            }
+          ]
+        },
+        {
+          "begin": "(<)(/)([a-zA-Z0-9\\-_]+)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.xml" },
+            "2": { "name": "punctuation.definition.tag.begin.xml" },
+            "3": { "name": "entity.name.tag.xml" },
+            "4": { "name": "punctuation.definition.tag.end.xml" }
+          },
+          "name": "meta.tag.xml"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#text"
+        }
+      ]
+    },
+    "tag-attributes": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.xml" },
+            "2": { "name": "punctuation.separator.key-value.xml" },
+            "3": { "name": "string.quoted.double.xml" },
+            "4": { "name": "punctuation.definition.string.begin.xml" },
+            "5": { "name": "punctuation.definition.string.end.xml" }
+          },
+          "match": "([a-zA-Z0-9\\-_]+)(=)(\")([^\"]*)(\")",
+          "name": "entity.other.attribute-value.xml"
+        }
+      ]
+    },
+    "comments": {
+      "begin": "<!--",
+      "captures": {
+        "0": { "name": "punctuation.definition.comment.xml" }
+      },
+      "end": "-->",
+      "name": "comment.block.xml"
+    },
+    "text": {
+      "match": "[^<]+",
+      "name": "text.xml"
+    }
+  }
+}
